@@ -24,6 +24,7 @@ const T = {
     title: 'Aynı filmleri seven <em>biriyle tanış.</em>',
     lead: 'İnsanları değil, filmleri kaydır. Aynı filmlerde seninle anlaşan, yakınındaki kişilerle eşleş; sohbet edin ve bu akşamın filmini birlikte seçin.',
     badge: { src: 'app-store-badge-tr.svg', alt: 'App Store’dan İndirin', width: 151 },
+    playBadge: { src: 'google-play-badge-tr.png', alt: 'Google Play’den İndirin', width: 135 },
     play: 'Google Play · Yakında',
     note: 'iPhone için ücretsiz · 18 yaş ve üzeri',
     stats: [
@@ -118,6 +119,7 @@ const T = {
     title: 'Meet someone who <em>loves your films.</em>',
     lead: 'Swipe films, not people. Match with people nearby who agree with you on the same films, then talk and pick tonight’s film together.',
     badge: { src: 'app-store-badge-en.svg', alt: 'Download on the App Store', width: 120 },
+    playBadge: { src: 'google-play-badge-en.png', alt: 'Get it on Google Play', width: 134 },
     play: 'Google Play · Coming soon',
     note: 'Free for iPhone · 18 and over',
     stats: [
@@ -214,6 +216,7 @@ const T = {
     title: 'Conoce a alguien que <em>ama tus películas.</em>',
     lead: 'Desliza películas, no personas. Haz match con gente cerca de ti que coincide contigo en las mismas películas; luego platiquen y elijan juntos la película de esta noche.',
     badge: { src: 'app-store-badge-en.svg', alt: 'Descargar en el App Store', width: 120 },
+    playBadge: { src: 'google-play-badge-es-419.png', alt: 'Descargar en Google Play', width: 135 },
     play: 'Google Play · Muy pronto',
     note: 'Gratis para iPhone · Mayores de 18',
     stats: [
@@ -302,6 +305,26 @@ export const getLabel = (lang) => T[lang].get;
 export const homeOf = (lang) => T[lang].home;
 
 /**
+ * The two stores' own badges: Apple's and Google's, unmodified and at their
+ * own proportions, the same height side by side with clear space around each
+ * (a quarter of the height or more), as both companies' guidelines require.
+ * Served from this site so the page does not call out to either for them.
+ * Google's PNGs come with transparent space around the badge; it is trimmed
+ * so the two badges line up, and the gap in .stores gives the clear space.
+ * Without a Google Play page, a "coming soon" pill instead of its badge.
+ */
+export function storeBadges(lang, { appStore, playStore }) {
+  const t = T[lang];
+  return `
+  <div class="stores">
+    <a class="store-badge" href="${appStore}"><img src="${t.badge.src}" alt="${t.badge.alt}" width="${t.badge.width}" height="40"></a>
+    ${playStore
+      ? `<a class="store-badge" href="${playStore}"><img src="${t.playBadge.src}" alt="${t.playBadge.alt}" width="${t.playBadge.width}" height="40"></a>`
+      : `<span class="pill-button soon" aria-disabled="true">${t.play}</span>`}
+  </div>`;
+}
+
+/**
  * The page's sections. `clubs` is the list of fan club names in this
  * language, read from the app; `appStore`/`playStore` from CONFIG.
  */
@@ -309,16 +332,7 @@ export function landingBody(lang, { appStore, playStore, clubs, escape }) {
   const t = T[lang];
   const ids = Object.fromEntries(t.anchors.map(([id], i) => [i, id]));
 
-  // Apple's own badge, unmodified and at its own proportions, as its
-  // marketing guidelines require; served from this site so the page does not
-  // call out to Apple for it.
-  const stores = `
-  <div class="stores">
-    <a class="store-badge" href="${appStore}"><img src="${t.badge.src}" alt="${t.badge.alt}" width="${t.badge.width}" height="40"></a>
-    ${playStore
-      ? `<a class="pill-button" href="${playStore}">Google Play</a>`
-      : `<span class="pill-button soon" aria-disabled="true">${t.play}</span>`}
-  </div>`;
+  const stores = storeBadges(lang, { appStore, playStore });
 
   // The hero's phones load straight away; the rest when scrolled near.
   const phone = (src, alt, extra = '', eager = false) =>

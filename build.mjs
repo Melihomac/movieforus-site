@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-import { anchors, getLabel, homeOf, landingBody } from './landing.mjs';
+import { anchors, getLabel, homeOf, landingBody, storeBadges } from './landing.mjs';
 
 const CONFIG = {
   // Who is responsible for the data (KVKK "veri sorumlusu"). Named by role
@@ -239,6 +239,11 @@ ${body}
       tr: '<p>Bu uygulama TMDB’yi ve TMDB API’lerini kullanır, ancak TMDB tarafından onaylanmış, sertifikalandırılmış ya da başka bir şekilde desteklenmiş değildir.</p>',
       en: '',
       es: '<p>Esta aplicación usa TMDB y las API de TMDB, pero no está avalada, certificada ni aprobada de ninguna otra forma por TMDB.</p>',
+    }[lang]}
+    ${{
+      tr: '<p>Google Play ve Google Play logosu, Google LLC’nin ticari markalarıdır. Apple ve Apple logosu, Apple Inc.’in ABD’de ve diğer ülkelerde tescilli ticari markalarıdır. App Store, Apple Inc.’in hizmet markasıdır.</p>',
+      en: '<p>Google Play and the Google Play logo are trademarks of Google LLC. Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>',
+      es: '<p>Google Play y el logotipo de Google Play son marcas comerciales de Google LLC. Apple y el logotipo de Apple son marcas comerciales de Apple Inc., registradas en EE. UU. y otros países. App Store es una marca de servicio de Apple Inc.</p>',
     }[lang]}
     <p>© ${new Date().getFullYear()} MovieForUs</p>
   </div>
@@ -686,7 +691,8 @@ mark { background: #ffd60a; color: #000; padding: 0 4px; border-radius: 4px; }
 .hero h1 em, .section-head h2 em { font-style: normal; background: linear-gradient(90deg, var(--primary), var(--primary-2));
   -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero-lead { font-size: 19px; color: #c9c9d1; max-width: 560px; margin: 0 0 28px; }
-.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* The gap is the badges' clear space: a quarter of their 52px height or more. */
+.stores { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
 /* Apple asks for clear space around the badge and a minimum height. */
 .store-badge { display: inline-block; padding: 4px; }
 .store-badge:hover { opacity: .85; }
@@ -906,12 +912,6 @@ const roomScript = `
 })();
 </script>`;
 
-const playTR = CONFIG.playStore
-  ? `<a class="button" href="${CONFIG.playStore}">Google Play’den indir</a>`
-  : '';
-const playEN = CONFIG.playStore
-  ? `<a class="button" href="${CONFIG.playStore}">Get it on Google Play</a>`
-  : '';
 
 page({
   file: 'katil.html',
@@ -932,7 +932,7 @@ page({
 <p id="no-code" hidden>Bu bağlantıda geçerli bir oda kodu yok. Seni davet eden kişiden kodu tekrar iste.</p>
 
 ${section('Uygulama sende yok mu?',
-  `<div class="actions"><a class="button" href="${CONFIG.appStore}">App Store’dan indir</a>${playTR}</div>`,
+  `<div class="actions">${storeBadges('tr', CONFIG)}</div>`,
   CONFIG.playStore ? '' : p('Android sürümü yakında Google Play’de.'),
   `<ol><li>${fill('MovieForUs’u indir ve aç.')}</li><li>${fill('Profil sekmesinde “Oda kur veya katıl”a dokun.')}</li><li>${fill('Yukarıdaki kodu yaz ve “Katıl”a dokun.')}</li></ol>`)}
 ${roomScript}
@@ -959,7 +959,7 @@ page({
 <p id="no-code" hidden>This link does not carry a valid room code. Ask the person who invited you for the code again.</p>
 
 ${section('Don’t have the app yet?',
-  `<div class="actions"><a class="button" href="${CONFIG.appStore}">Download on the App Store</a>${playEN}</div>`,
+  `<div class="actions">${storeBadges('en', CONFIG)}</div>`,
   CONFIG.playStore ? '' : p('Coming soon to Google Play for Android.'),
   `<ol><li>${fill('Download MovieForUs and open it.')}</li><li>${fill('On the Profile tab, tap “Open or join a room”.')}</li><li>${fill('Type the code above and tap “Join”.')}</li></ol>`)}
 ${roomScript}
@@ -1327,9 +1327,6 @@ ${section('¿Es una emergencia?',
 `,
 });
 
-const playES = CONFIG.playStore
-  ? `<a class="button" href="${CONFIG.playStore}">Disponible en Google Play</a>`
-  : '';
 
 page({
   file: 'unirse.html',
@@ -1351,7 +1348,7 @@ page({
 <p id="no-code" hidden>Este enlace no tiene un código de sala válido. Pídele el código otra vez a la persona que te invitó.</p>
 
 ${section('¿Todavía no tienes la app?',
-  `<div class="actions"><a class="button" href="${CONFIG.appStore}">Descargar en el App Store</a>${playES}</div>`,
+  `<div class="actions">${storeBadges('es', CONFIG)}</div>`,
   CONFIG.playStore ? '' : p('Muy pronto en Google Play para Android.'),
   `<ol><li>${fill('Descarga MovieForUs y ábrela.')}</li><li>${fill('En la pestaña Perfil, toca “Abrir o unirse a una sala”.')}</li><li>${fill('Escribe el código de arriba y toca “Unirse”.')}</li></ol>`)}
 ${roomScript}
