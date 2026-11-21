@@ -44,10 +44,9 @@ const CONFIG = {
   effective: '2026-10-02',
   // The app's page on the App Store.
   appStore: 'https://apps.apple.com/app/movieforus/id6811587180',
-  // The app's page on Google Play. Empty until the app is public there: while
-  // it is only in closed testing the page says "not found" to everybody else,
-  // so the room page says it is coming instead of linking to it.
-  playStore: '',
+  // The app's page on Google Play (public since 2026-11-21). Empty would make
+  // the pages say Android is coming instead of linking to it.
+  playStore: 'https://play.google.com/store/apps/details?id=com.melihomac.movieforus',
 };
 
 const app = path.join(process.env.HOME, 'Developer/MovieForUs');
