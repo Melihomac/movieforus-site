@@ -219,7 +219,7 @@ ${home ? structuredData(lang) : ''}
 <header class="top"><div class="top-in">
   <a class="brand" href="${homeOf(lang)}"><img src="logo.png?v=3" alt="" width="30" height="30">${wordmark}</a>
   <nav class="top-links${home ? ' sections' : ''}">${links}</nav>
-  <div class="top-right">${other}<a class="insta" href="${insta}" aria-label="Instagram ${handle}">${instaIcon}</a><a class="get" href="${CONFIG.appStore}">${getLabel(lang)} →</a></div>
+  <div class="top-right">${other}<a class="insta" href="${insta}" aria-label="Instagram ${handle}">${instaIcon}</a><a class="get" data-get href="${CONFIG.appStore}">${getLabel(lang)}<span class="arrow"> →</span></a></div>
 </div></header>
 <main class="${home ? 'home' : 'doc'}">
 ${body}
@@ -248,6 +248,8 @@ ${body}
     <p>© ${new Date().getFullYear()} MovieForUs</p>
   </div>
 </div></footer>
+${CONFIG.playStore ? `<!-- Android phones: download buttons go to Google Play instead of the App Store. -->
+<script>if (/Android/i.test(navigator.userAgent)) document.querySelectorAll('[data-get]').forEach(function (a) { a.href = '${CONFIG.playStore}'; });</script>` : ''}
 </body>
 </html>
 `;
@@ -639,10 +641,33 @@ h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "
   font-weight: 700; white-space: nowrap; box-shadow: 0 6px 24px rgba(255,55,95,.35); }
 .get:hover { text-decoration: none; filter: brightness(1.08); }
 @media (max-width: 980px) { .top-links.sections { display: none; } }
-@media (max-width: 640px) {
-  .top-in { flex-wrap: wrap; gap: 10px 16px; padding: 10px 16px; }
+/* Text pages: the page links get a row of their own before they can push the
+   header wider than the screen (Spanish ones are the longest). */
+@media (max-width: 820px) {
+  .top-in { flex-wrap: wrap; gap: 10px 16px; }
   .top-links { order: 3; flex-basis: 100%; justify-content: flex-start; gap: 16px; overflow-x: auto; }
+}
+@media (max-width: 640px) {
+  .top-in { padding: 10px 16px; }
   .get { padding: 7px 12px; font-size: 13px; }
+  /* Logo and the right-hand buttons must share the first row on phones. */
+  .brand { gap: 8px; font-size: 17px; flex-shrink: 0; }
+  .brand img { width: 28px; height: 28px; }
+  .top-right { gap: 6px; flex-shrink: 0; }
+  .lang { padding: 0 2px; }
+  .lang a { padding: 5px 6px; }
+  .insta { width: 30px; height: 30px; }
+}
+/* "Download →" and "Descargar →" are wider than "İndir →": the Instagram
+   button (also in the footer) makes room for them on phones. */
+@media (max-width: 430px) { .top .insta { display: none; } }
+@media (max-width: 374px) {
+  .top-in { padding: 10px 12px; gap: 10px 8px; }
+  .get .arrow { display: none; }
+  .get { padding: 7px 10px; }
+  .brand { font-size: 16px; gap: 6px; }
+  .brand img { width: 26px; height: 26px; }
+  .lang a { padding: 5px 5px; }
 }
 
 /* text pages */

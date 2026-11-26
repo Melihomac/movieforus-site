@@ -26,7 +26,7 @@ const T = {
     badge: { src: 'app-store-badge-tr.svg', alt: 'App Store’dan İndirin', width: 151 },
     playBadge: { src: 'google-play-badge-tr.png', alt: 'Google Play’den İndirin', width: 135 },
     play: 'Google Play · Yakında',
-    note: 'iPhone için ücretsiz · 18 yaş ve üzeri',
+    note: 'iPhone ve Android için ücretsiz · 18 yaş ve üzeri',
     stats: [
       ['8 film', 'Ortak zevk eşiği'],
       ['Günde 3', 'Yeni eşleşme'],
@@ -121,7 +121,7 @@ const T = {
     badge: { src: 'app-store-badge-en.svg', alt: 'Download on the App Store', width: 120 },
     playBadge: { src: 'google-play-badge-en.png', alt: 'Get it on Google Play', width: 134 },
     play: 'Google Play · Coming soon',
-    note: 'Free for iPhone · 18 and over',
+    note: 'Free for iPhone and Android · 18 and over',
     stats: [
       ['8 films', 'to tell your taste'],
       ['3 a day', 'new matches'],
@@ -218,7 +218,7 @@ const T = {
     badge: { src: 'app-store-badge-en.svg', alt: 'Descargar en el App Store', width: 120 },
     playBadge: { src: 'google-play-badge-es-419.png', alt: 'Descargar en Google Play', width: 135 },
     play: 'Google Play · Muy pronto',
-    note: 'Gratis para iPhone · Mayores de 18',
+    note: 'Gratis para iPhone y Android · Mayores de 18',
     stats: [
       ['8 películas', 'para conocer tu gusto'],
       ['3 al día', 'nuevos matches'],
@@ -406,7 +406,7 @@ export function landingBody(lang, { appStore, playStore, clubs, escape }) {
           <p aria-live="polite">${t.result(t.films.length)}</p>
           <div class="deck-result-actions">
             <button type="button" class="pill-button" data-deck-reset>${t.again}</button>
-            <a class="pill-button primary" href="${appStore}">${t.resultGet}</a>
+            <a class="pill-button primary" data-get href="${appStore}">${t.resultGet}</a>
           </div>
         </div>
       </div>
