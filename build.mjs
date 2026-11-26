@@ -658,16 +658,33 @@ h1, h2, h3 { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "
   .lang a { padding: 5px 6px; }
   .insta { width: 30px; height: 30px; }
 }
-/* "Download →" and "Descargar →" are wider than "İndir →": the Instagram
-   button (also in the footer) makes room for them on phones. */
-@media (max-width: 430px) { .top .insta { display: none; } }
+/* "Download →" and "Descargar →" are wider than "İndir →": the header
+   tightens step by step so all four (language, Instagram, download) still
+   fit next to the logo. */
+@media (max-width: 430px) {
+  .top-in { gap: 10px 10px; }
+  .top-right { gap: 5px; }
+  .insta { width: 28px; height: 28px; }
+  .insta svg { width: 16px; height: 16px; }
+  .get .arrow { display: none; }
+  .get { padding: 7px 11px; }
+}
 @media (max-width: 374px) {
   .top-in { padding: 10px 12px; gap: 10px 8px; }
-  .get .arrow { display: none; }
-  .get { padding: 7px 10px; }
-  .brand { font-size: 16px; gap: 6px; }
-  .brand img { width: 26px; height: 26px; }
-  .lang a { padding: 5px 5px; }
+  .top-right { gap: 4px; }
+  .brand { font-size: 15px; gap: 6px; }
+  .brand img { width: 24px; height: 24px; }
+  .lang { font-size: 12px; }
+  .lang a { padding: 4px 5px; }
+  .insta { width: 26px; height: 26px; }
+  .insta svg { width: 15px; height: 15px; }
+  .get { padding: 6px 9px; font-size: 12px; }
+}
+@media (max-width: 335px) {
+  .brand { font-size: 14px; gap: 5px; }
+  .brand img { width: 22px; height: 22px; }
+  .lang a { padding: 4px 4px; }
+  .get { padding: 6px 8px; }
 }
 
 /* text pages */
