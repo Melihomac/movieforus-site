@@ -13,6 +13,7 @@
 // still in square brackets is shown highlighted on the page and makes this
 // script say so, so an unfinished page cannot be published without noticing.
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -213,7 +214,7 @@ ${Languages.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlOf(vers
 <link rel="icon" href="logo.png?v=3" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="logo.png?v=3">
 ${home ? structuredData(lang) : ''}
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=${cssVersion()}">
 </head>
 <body>
 <header class="top"><div class="top-in">
@@ -594,7 +595,9 @@ ${section('Is this an emergency?',
 /* stylesheet                                                          */
 /* ------------------------------------------------------------------ */
 
-fs.writeFileSync(new URL('style.css', import.meta.url), `/* Dark only, like the app: near-black, the app's pink-red, and red light
+// A function so it is hoisted: pages written above link style.css with a
+// hash of its text, so phones never keep an old copy after a change.
+function stylesheet() { return `/* Dark only, like the app: near-black, the app's pink-red, and red light
    behind the headings. No web fonts, so the site calls out to nobody. */
 :root {
   --bg: #050506; --surface: #111114; --surface-2: #17171b; --border: rgba(255,255,255,.08);
@@ -922,7 +925,11 @@ mark { background: #ffd60a; color: #000; padding: 0 4px; border-radius: 4px; }
 .cta h2 { max-width: 760px; }
 .cta .section-lead { max-width: 560px; margin-bottom: 30px; }
 .cta .stores { justify-content: center; }
-`);
+`; }
+function cssVersion() {
+  return crypto.createHash('sha256').update(stylesheet()).digest('hex').slice(0, 8);
+}
+fs.writeFileSync(new URL('style.css', import.meta.url), stylesheet());
 
 
 /* ------------------------------------------------------------------ */
