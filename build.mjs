@@ -1022,6 +1022,86 @@ ${roomScript}
 /* ------------------------------------------------------------------ */
 
 const Pages = Versions.flatMap((v) => Languages.map((l) => v[l]));
+/* ------------------------------------------------------------------ */
+/* ad landing: indir.html?k=<campaign>                                 */
+/* ------------------------------------------------------------------ */
+
+// Where the ads send people. On a phone it goes straight on to the right
+// store with the campaign in the link, so App Store Connect (ct=) and Play
+// Console (utm_campaign) count the installs per campaign; on a computer it
+// shows both store badges. It waits for the page's load event first, so Meta
+// can count the landing page view. Not linked from the site, not indexed.
+// pt is the App Store Connect provider token for campaign links.
+const AppStoreProvider = '127644312';
+fs.writeFileSync(new URL('indir.html', import.meta.url), `<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>MovieForUs</title>
+<link rel="icon" href="favicon.ico?v=3" sizes="48x48">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: #050506; color: #fff; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    text-align: center; padding: 24px; box-sizing: border-box; }
+  main { max-width: 360px; }
+  img.logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 0 50px rgba(224,45,80,.35); }
+  h1 { font-size: 26px; margin: 18px 0 6px; letter-spacing: -0.02em; }
+  h1 span { color: #E02D50; }
+  p { color: #a1a1aa; margin: 0 0 22px; }
+  .stores { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+  .stores img { height: 48px; width: auto; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png?v=3" alt="">
+  <h1>Movie<span>For</span>Us</h1>
+  <p id="lead">Aynı filmleri seven biriyle tanış.</p>
+  <div class="stores">
+    <a id="ios"><img id="ios-badge" src="app-store-badge-tr.svg" alt="App Store"></a>
+    <a id="android"><img id="android-badge" src="google-play-badge-tr.png" alt="Google Play"></a>
+  </div>
+</main>
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var clean = function (v, d) { return /^[a-z0-9-]{1,40}$/.test(v || '') ? v : d; };
+  var campaign = clean(params.get('k'), 'site');
+  var source = clean(params.get('s'), 'meta');
+  var ios = 'https://apps.apple.com/app/apple-store/id6811587180?pt=${AppStoreProvider}&ct=' + campaign + '&mt=8';
+  var android = '${CONFIG.playStore}&referrer=' +
+    encodeURIComponent('utm_source=' + source + '&utm_medium=paid&utm_campaign=' + campaign);
+  document.getElementById('ios').href = ios;
+  document.getElementById('android').href = android;
+
+  var lang = (navigator.language || 'tr').slice(0, 2);
+  if (lang === 'es') {
+    document.documentElement.lang = 'es';
+    document.getElementById('lead').textContent = 'Conoce a alguien que ama tus películas.';
+    document.getElementById('ios-badge').src = 'app-store-badge-en.svg';
+    document.getElementById('android-badge').src = 'google-play-badge-es-419.png';
+  } else if (lang !== 'tr') {
+    document.documentElement.lang = 'en';
+    document.getElementById('lead').textContent = 'Meet someone who loves your films.';
+    document.getElementById('ios-badge').src = 'app-store-badge-en.svg';
+    document.getElementById('android-badge').src = 'google-play-badge-en.png';
+  }
+
+  var ua = navigator.userAgent;
+  var target = /Android/i.test(ua) ? android
+    : /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1) ? ios
+    : null;
+  if (!target) return;
+  var go = function () { setTimeout(function () { location.replace(target); }, 150); };
+  if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+})();
+</script>
+</body>
+</html>
+`);
+
 fs.writeFileSync(new URL('robots.txt', import.meta.url), `User-agent: *\nAllow: /\n\nSitemap: ${Site}sitemap.xml\n`);
 fs.writeFileSync(
   new URL('sitemap.xml', import.meta.url),
