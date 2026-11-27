@@ -32,7 +32,7 @@ const T = {
       ['Günde 3', 'Yeni eşleşme'],
       ['Ücretsiz', 'Abonelik yok'],
     ],
-    shots: { front: 'img/chat-tr.jpg', back: 'img/profile-tr.jpg', matches: 'img/matches-tr.jpg', clubs: 'img/clubs-tr.jpg' },
+    shots: { front: 'img/chat-tr.jpg', back: 'img/profile-tr.jpg', matches: 'img/matches-tr.jpg', clubs: 'img/clubs-tr.jpg?v=2' },
     shotAlt: {
       front: 'MovieForUs’ta bir sohbet: Elif ile altı ortak beğeni',
       back: 'MovieForUs’ta bir profil',
@@ -127,7 +127,7 @@ const T = {
       ['3 a day', 'new matches'],
       ['Free', 'no subscription'],
     ],
-    shots: { front: 'img/chat-en.jpg', back: 'img/profile-en.jpg', matches: 'img/matches-en.jpg', clubs: 'img/clubs-en.jpg' },
+    shots: { front: 'img/chat-en.jpg', back: 'img/profile-en.jpg', matches: 'img/matches-en.jpg', clubs: 'img/clubs-en.jpg?v=2' },
     shotAlt: {
       front: 'A chat on MovieForUs: six shared likes with Emma',
       back: 'A profile on MovieForUs',
@@ -224,7 +224,7 @@ const T = {
       ['3 al día', 'nuevos matches'],
       ['Gratis', 'sin suscripción'],
     ],
-    shots: { front: 'img/chat-es.jpg', back: 'img/profile-es.jpg', matches: 'img/matches-es.jpg', clubs: 'img/clubs-es.jpg' },
+    shots: { front: 'img/chat-es.jpg', back: 'img/profile-es.jpg', matches: 'img/matches-es.jpg', clubs: 'img/clubs-es.jpg?v=2' },
     shotAlt: {
       front: 'Un chat en MovieForUs: seis películas en común con Valentina',
       back: 'Un perfil en MovieForUs',
